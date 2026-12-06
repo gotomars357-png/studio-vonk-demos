@@ -9,15 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --forest: #13231d;
-      --forest-deep: #0b1612;
-      --forest-mid: #1c342b;
+      --forest: #15231e;
+      --forest-deep: #0c1612;
+      --forest-mid: #1e332b;
       --ivory: #f7f4ed;
       --ivory-soft: #fcfaf5;
       --surface: #ffffff;
-      --brass: #b88b4a;
-      --brass-light: #d6b177;
-      --brass-pale: #f3eadc;
+      --ochre: #c89624;
+      --ochre-dark: #a67a18;
+      --ochre-light: #e0b44c;
+      --ochre-pale: #f6eed8;
       --charcoal: #181a18;
       --muted: #59605c;
       --border: #e3ded2;
@@ -43,21 +44,21 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(184, 139, 74, 0.22);
+      border-bottom: 1px solid rgba(200, 150, 36, 0.25);
     }
     .proposal-bar strong { color: #f4efe4; font-weight: 600; }
     .proposal-bar a {
-      color: var(--brass-light);
+      color: var(--ochre-light);
       text-decoration: none;
       font-weight: 600;
       padding: 2px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(214, 177, 119, 0.35);
+      border: 1px solid rgba(224, 180, 76, 0.38);
       transition: background 0.15s, border-color 0.15s;
     }
     .proposal-bar a:hover {
-      background: rgba(184, 139, 74, 0.15);
-      border-color: var(--brass-light);
+      background: rgba(200, 150, 36, 0.16);
+      border-color: var(--ochre-light);
     }
 
     .container {
@@ -68,7 +69,7 @@
 
     /* Header */
     header {
-      background: rgba(247, 244, 237, 0.94);
+      background: rgba(247, 244, 237, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -80,7 +81,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 0;
+      padding: 13px 0;
       gap: 18px;
     }
     .logo-lockup {
@@ -97,17 +98,17 @@
     }
     .logo-wordmark {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: inherit;
     }
     .logo-sub {
       font-size: 9.5px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--brass);
+      color: var(--ochre);
       margin-top: 3px;
     }
     .nav-links {
@@ -154,26 +155,26 @@
     }
     .btn-forest:hover {
       background: var(--forest-deep);
-      box-shadow: 0 10px 24px rgba(19, 35, 29, 0.2);
+      box-shadow: 0 10px 24px rgba(21, 35, 30, 0.2);
     }
-    .btn-brass {
-      background: var(--brass);
+    .btn-ochre {
+      background: var(--ochre);
       color: #ffffff !important;
     }
-    .btn-brass:hover {
-      background: #a3783c;
-      box-shadow: 0 12px 28px rgba(184, 139, 74, 0.32);
+    .btn-ochre:hover {
+      background: var(--ochre-dark);
+      box-shadow: 0 12px 28px rgba(200, 150, 36, 0.34);
     }
     .btn-glass {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.11);
       color: #ffffff !important;
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
     .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.6);
     }
     .btn-outline {
       background: transparent;
@@ -185,20 +186,20 @@
       color: #ffffff !important;
     }
 
-    /* Full-Bleed Architectural Hero */
+    /* Full-Bleed Hero with Real Onink Monumental Villa Photo */
     .hero-band {
       position: relative;
       background-image:
-        linear-gradient(104deg, rgba(11, 22, 18, 0.92) 0%, rgba(19, 35, 29, 0.8) 54%, rgba(11, 22, 18, 0.58) 100%),
-        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85');
+        linear-gradient(104deg, rgba(12, 22, 18, 0.91) 0%, rgba(21, 35, 30, 0.78) 54%, rgba(12, 22, 18, 0.52) 100%),
+        url('./assets/project-4.jpg');
       background-size: cover;
-      background-position: center;
+      background-position: center 42%;
       color: #ffffff;
-      padding: 86px 0 122px;
+      padding: 86px 0 124px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.24fr 0.76fr;
       gap: 48px;
       align-items: center;
     }
@@ -208,9 +209,9 @@
       gap: 9px;
       padding: 6px 15px;
       border-radius: 999px;
-      background: rgba(184, 139, 74, 0.16);
-      border: 1px solid rgba(214, 177, 119, 0.42);
-      color: var(--brass-light);
+      background: rgba(200, 150, 36, 0.18);
+      border: 1px solid rgba(224, 180, 76, 0.45);
+      color: var(--ochre-light);
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -228,12 +229,12 @@
     }
     h1 em {
       font-style: italic;
-      color: var(--brass-light);
+      color: var(--ochre-light);
       font-weight: 500;
     }
     .hero-lead {
       font-size: 17px;
-      color: rgba(247, 244, 237, 0.86);
+      color: rgba(247, 244, 237, 0.88);
       max-width: 580px;
       margin-bottom: 30px;
     }
@@ -248,31 +249,31 @@
       gap: 22px;
       flex-wrap: wrap;
       font-size: 13px;
-      color: rgba(247, 244, 237, 0.8);
+      color: rgba(247, 244, 237, 0.84);
     }
     .hero-meta span {
       display: inline-flex;
       align-items: center;
       gap: 7px;
     }
-    .hero-meta svg { color: var(--brass-light); }
+    .hero-meta svg { color: var(--ochre-light); }
 
-    /* Hero Side Heritage Card */
+    /* Hero Side Card */
     .hero-panel {
-      background: rgba(11, 22, 18, 0.72);
-      border: 1px solid rgba(214, 177, 119, 0.3);
+      background: rgba(12, 22, 18, 0.76);
+      border: 1px solid rgba(224, 180, 76, 0.32);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-radius: 18px;
       padding: 30px;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.36);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
     }
     .hero-panel-label {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--brass-light);
+      color: var(--ochre-light);
       margin-bottom: 10px;
     }
     .hero-panel h2 {
@@ -285,7 +286,7 @@
     }
     .hero-panel p {
       font-size: 13.5px;
-      color: rgba(247, 244, 237, 0.8);
+      color: rgba(247, 244, 237, 0.82);
       margin-bottom: 22px;
     }
     .contact-mini {
@@ -308,10 +309,10 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .contact-mini a:hover {
-      background: rgba(184, 139, 74, 0.18);
-      border-color: rgba(214, 177, 119, 0.45);
+      background: rgba(200, 150, 36, 0.18);
+      border-color: rgba(224, 180, 76, 0.48);
     }
-    .contact-mini span.muted { color: var(--brass-light); font-size: 12px; font-weight: 600; }
+    .contact-mini span.muted { color: var(--ochre-light); font-size: 12px; font-weight: 600; }
 
     /* 4-Column Authority Bar */
     .authority-bar {
@@ -325,7 +326,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 22px;
-      box-shadow: 0 20px 44px rgba(19, 35, 29, 0.08);
+      box-shadow: 0 20px 44px rgba(21, 35, 30, 0.08);
     }
     .auth-item {
       display: flex;
@@ -339,7 +340,7 @@
       width: 40px;
       height: 40px;
       border-radius: 11px;
-      background: var(--brass-pale);
+      background: var(--ochre-pale);
       color: var(--forest);
       display: inline-flex;
       align-items: center;
@@ -370,7 +371,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--brass);
+      color: var(--ochre-dark);
       margin-bottom: 8px;
     }
     .section-title {
@@ -383,12 +384,12 @@
     }
     .section-sub {
       color: var(--muted);
-      max-width: 640px;
+      max-width: 650px;
       font-size: 15.5px;
       margin-bottom: 40px;
     }
 
-    /* 2x2 Service Editorial Grid */
+    /* 2x2 Real-Work Service Cards (Graceful framing for 3:4 portrait photos) */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -405,10 +406,10 @@
     }
     .service-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 20px 44px rgba(19, 35, 29, 0.08);
+      box-shadow: 0 20px 44px rgba(21, 35, 30, 0.08);
     }
     .service-img {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3.4;
       overflow: hidden;
       background: #dfd9cc;
       position: relative;
@@ -420,20 +421,20 @@
       display: block;
       transition: transform 0.5s ease;
     }
-    .service-card:hover .service-img img { transform: scale(1.04); }
+    .service-card:hover .service-img img { transform: scale(1.03); }
     .service-badge {
       position: absolute;
       top: 16px;
       left: 16px;
-      background: rgba(19, 35, 29, 0.88);
-      color: var(--brass-light);
+      background: rgba(21, 35, 30, 0.9);
+      color: var(--ochre-light);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(214, 177, 119, 0.35);
+      border: 1px solid rgba(224, 180, 76, 0.38);
     }
     .service-body {
       padding: 26px 28px 28px;
@@ -473,7 +474,7 @@
     .service-link {
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--brass);
+      color: var(--ochre-dark);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -494,14 +495,87 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top right, rgba(184, 139, 74, 0.18), transparent 55%);
+      background: radial-gradient(circle at top right, rgba(200, 150, 36, 0.18), transparent 55%);
       pointer-events: none;
     }
     .brand-showcase .section-title { color: #ffffff; }
-    .brand-showcase .section-sub { color: rgba(247, 244, 237, 0.78); margin-bottom: 36px; }
-    .mockup-grid {
+    .brand-showcase .section-sub { color: rgba(247, 244, 237, 0.8); margin-bottom: 34px; }
+
+    /* Before -> After Comparison Card */
+    .compare-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .compare-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr auto 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .compare-box {
+      background: #fbf9f4;
+      border-radius: 14px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 180px;
+      position: relative;
+    }
+    .compare-box.new-box {
+      background: #ffffff;
+      box-shadow: inset 0 0 0 2px var(--ochre);
+    }
+    .compare-pill {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pill-old { background: #ece8df; color: #616562; }
+    .pill-new { background: var(--ochre-pale); color: var(--ochre-dark); }
+    .compare-box img.current-logo-img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      margin-top: 14px;
+    }
+    .compare-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ochre-light);
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .compare-caption {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: rgba(247, 244, 237, 0.8);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .compare-caption strong { color: #ffffff; }
+
+    /* Two Application Mockups Below Comparison */
+    .mockup-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 22px;
       position: relative;
       z-index: 1;
@@ -517,8 +591,8 @@
     }
     .mockup-stage {
       border-radius: 12px;
-      min-height: 220px;
-      padding: 24px 20px;
+      min-height: 210px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -527,63 +601,42 @@
       position: relative;
       overflow: hidden;
     }
-    /* Variant 1: Light Stationery */
-    .stage-light {
-      background: #f9f6ef;
-      color: var(--forest);
-      border: 1px solid #e5decb;
-      box-shadow: inset 0 0 0 8px #ffffff;
-    }
-    .stationery-rule {
-      width: 64px;
-      height: 1.5px;
-      background: var(--brass);
-      margin: 14px 0 10px;
-    }
-    .stationery-foot {
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #6f746f;
-    }
-    /* Variant 2: Dark Heritage Plaque */
     .stage-dark {
-      background: linear-gradient(145deg, #162922 0%, #0b1612 100%);
+      background: linear-gradient(145deg, #162822 0%, #0c1612 100%);
       color: #f7f4ed;
-      border: 1px solid rgba(214, 177, 119, 0.45);
-      box-shadow: inset 0 0 0 6px rgba(184, 139, 74, 0.12);
+      border: 1px solid rgba(224, 180, 76, 0.45);
+      box-shadow: inset 0 0 0 6px rgba(200, 150, 36, 0.12);
     }
     .plaque-tag {
-      margin-top: 14px;
+      margin-top: 16px;
       font-size: 10px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--brass-light);
-      border-top: 1px solid rgba(214, 177, 119, 0.35);
+      color: var(--ochre-light);
+      border-top: 1px solid rgba(224, 180, 76, 0.35);
       padding-top: 8px;
     }
-    /* Variant 3: Van Door / Workwear Badge */
     .stage-van {
-      background: linear-gradient(160deg, #1a2f27 0%, #0f1e18 65%, #09120e 100%);
+      background: linear-gradient(155deg, #1b2f28 0%, #0f1d18 65%, #09120e 100%);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 18px;
     }
     .van-door {
       width: 100%;
-      border: 1.5px dashed rgba(214, 177, 119, 0.45);
+      border: 1.5px dashed rgba(224, 180, 76, 0.45);
       border-radius: 12px;
-      padding: 18px 14px;
-      background: rgba(11, 22, 18, 0.55);
+      padding: 20px 16px;
+      background: rgba(12, 22, 18, 0.6);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .van-meta {
-      font-size: 10.5px;
+      font-size: 11px;
       letter-spacing: 0.12em;
-      color: #d6dfd9;
+      color: #e4eae6;
       font-weight: 600;
     }
     .van-pill {
@@ -592,8 +645,8 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--forest);
-      background: var(--brass-light);
-      padding: 3px 10px;
+      background: var(--ochre-light);
+      padding: 3px 11px;
       border-radius: 999px;
     }
     .mockup-info h3 {
@@ -604,7 +657,7 @@
     }
     .mockup-info p {
       font-size: 13px;
-      color: rgba(247, 244, 237, 0.72);
+      color: rgba(247, 244, 237, 0.74);
     }
 
     /* Interactive Prijsindicatie Calculator (#prijsindicatie) */
@@ -613,7 +666,7 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 22px 48px rgba(19, 35, 29, 0.07);
+      box-shadow: 0 22px 48px rgba(21, 35, 30, 0.07);
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
     }
@@ -653,7 +706,7 @@
     .calc-tab.active {
       background: var(--forest);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(19, 35, 29, 0.16);
+      box-shadow: 0 4px 12px rgba(21, 35, 30, 0.16);
     }
     .calc-group { margin-bottom: 20px; }
     .calc-label {
@@ -682,7 +735,7 @@
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
     }
-    .pill-opt:hover { border-color: var(--brass); }
+    .pill-opt:hover { border-color: var(--ochre); }
     .pill-opt.active {
       border-color: var(--forest);
       background: #edf3ef;
@@ -726,7 +779,7 @@
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
     }
-    .upload-box:hover { border-color: var(--brass); background: var(--ivory-soft); }
+    .upload-box:hover { border-color: var(--ochre); background: var(--ivory-soft); }
     .upload-box input { display: none; }
     .upload-title { font-size: 13.5px; font-weight: 600; color: var(--forest); }
     .upload-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -749,7 +802,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--brass-light);
+      color: var(--ochre-light);
       margin-bottom: 6px;
     }
     .estimate-price {
@@ -762,7 +815,7 @@
     }
     .estimate-note {
       font-size: 12.5px;
-      color: rgba(247, 244, 237, 0.78);
+      color: rgba(247, 244, 237, 0.8);
     }
     .field-stack { display: grid; gap: 11px; margin-bottom: 14px; }
     #quote-confirm {
@@ -777,18 +830,36 @@
       font-weight: 500;
     }
 
-    /* Recruitment Banner (Erkend Leerbedrijf) */
+    /* Recruitment Banner (Erkend Leerbedrijf + Official Badge) */
     .leerbedrijf-banner {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--brass);
+      border-left: 5px solid var(--ochre);
       border-radius: 20px;
-      padding: 40px 42px;
+      padding: 38px 40px;
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 32px;
+      grid-template-columns: auto 1.25fr 0.75fr;
+      gap: 30px;
       align-items: center;
-      box-shadow: 0 14px 32px rgba(19, 35, 29, 0.05);
+      box-shadow: 0 14px 32px rgba(21, 35, 30, 0.05);
+    }
+    .leer-badge-wrap {
+      width: 118px;
+      height: 118px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .leer-badge-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .leer-tag {
       display: inline-block;
@@ -797,23 +868,23 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--forest);
-      background: var(--brass-pale);
+      background: var(--ochre-pale);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .leerbedrijf-banner h2 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(28px, 3.2vw, 38px);
+      font-size: clamp(28px, 3vw, 36px);
       font-weight: 600;
       color: var(--forest);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.15;
     }
     .leerbedrijf-banner p {
       font-size: 14.5px;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .leer-actions {
       display: flex;
@@ -824,7 +895,7 @@
 
     /* Region Strip */
     .region-strip {
-      margin-top: 32px;
+      margin-top: 28px;
       padding: 18px 24px;
       border-radius: 14px;
       background: var(--ivory-soft);
@@ -859,7 +930,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--brass-light);
+      color: var(--ochre-light);
       margin-bottom: 12px;
     }
     footer p, footer a {
@@ -887,7 +958,9 @@
       .hero-grid { grid-template-columns: 1fr; }
       .authority-bar { grid-template-columns: repeat(2, 1fr); margin-top: -32px; }
       .auth-item { border-right: none; padding-right: 0; }
-      .mockup-grid { grid-template-columns: 1fr; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .compare-arrow { transform: rotate(90deg); padding: 4px 0; }
+      .mockup-grid-2 { grid-template-columns: 1fr; }
       .calc-shell { grid-template-columns: 1fr; }
       .calc-left { border-right: none; border-bottom: 1px solid var(--border); }
       .leerbedrijf-banner { grid-template-columns: 1fr; padding: 30px 26px; }
@@ -898,7 +971,7 @@
       .hero-band { padding: 54px 0 74px; }
       .services-grid { grid-template-columns: 1fr; }
       .authority-bar { grid-template-columns: 1fr; margin-top: 20px; }
-      .brand-showcase { padding: 38px 22px; }
+      .brand-showcase { padding: 36px 20px; }
       .calc-left, .calc-right { padding: 26px 20px; }
       .calc-tabs { grid-template-columns: 1fr; }
       .pill-options { grid-template-columns: 1fr; }
@@ -924,20 +997,26 @@
 </head>
 <body>
   <div class="proposal-bar">
-    <span>Maatwerk voorstel voor <strong>Onink Schilderwerken</strong> (incl. nieuw logo-concept) · Door Marcel (Marketing Monks)</span>
+    <span>Maatwerk voorstel voor <strong>Onink Schilderwerken</strong> (met eigen projectfoto's &amp; verfijnd logo-concept) · Door Marcel (Marketing Monks)</span>
     <a href="../aanbod/">Bekijk aanbod →</a>
   </div>
 
   <header>
     <div class="container nav">
       <a href="#" class="logo-lockup" aria-label="Onink Schilderwerken">
-        <!-- Custom Handcrafted Architectural Heritage Monogram SVG -->
-        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="2" y="2" width="44" height="44" rx="10" fill="#13231d"/>
-          <path d="M9 38V21C9 12.7157 15.7157 6 24 6C32.2843 6 39 12.7157 39 21V38" stroke="#b88b4a" stroke-width="1.4"/>
-          <circle cx="24" cy="24" r="9.5" stroke="#d6b177" stroke-width="2.1"/>
-          <path d="M20.5 31.5L28.5 16.5" stroke="#b88b4a" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M13 38H35" stroke="#b88b4a" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- Minimalist Geometric Paint-Can + Angled Brush + Ochre-Gold Drip Mark -->
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#15231e"/>
+          <!-- Angled brush resting on rim -->
+          <path d="M18 14L34.5 9.5C35.8 9.15 37 10.1 37 11.45C37 12.4 36.35 13.2 35.4 13.45L21 17.5" stroke="#e0b44c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Minimalist paint can cylinder -->
+          <ellipse cx="23.5" cy="18.5" rx="10.5" ry="2.8" stroke="#f7f4ed" stroke-width="1.8"/>
+          <path d="M13 18.5V34.5C13 36.2 17.7 37.5 23.5 37.5C29.3 37.5 34 36.2 34 34.5V18.5" stroke="#f7f4ed" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Subtle handle arc -->
+          <path d="M12 22.5C12 27.2 17.2 30.2 23.5 30.2C29.8 30.2 35 27.2 35 22.5" stroke="#f7f4ed" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- Clean ochre-gold paint drop ribbon -->
+          <path d="M23.5 20.5V31.5C23.5 32.9 24.6 34 26 34C27.4 34 28.5 32.9 28.5 31.5V20.2" fill="#c89624"/>
+          <circle cx="26" cy="31.5" r="2.5" fill="#e0b44c"/>
         </svg>
         <span class="logo-text">
           <span class="logo-wordmark">ONINK</span>
@@ -946,7 +1025,7 @@
       </a>
 
       <div class="nav-links">
-        <a href="#specialismen" class="hide-mobile">Specialismen</a>
+        <a href="#specialismen" class="hide-mobile">Projecten &amp; Werk</a>
         <a href="#merkidentiteit" class="hide-mobile">Logo-concept</a>
         <a href="#prijsindicatie" class="hide-mobile">Prijsindicatie</a>
         <a href="#leerbedrijf" class="hide-mobile">Leerbedrijf</a>
@@ -963,10 +1042,10 @@
     <div class="container hero-grid">
       <div>
         <div class="eyebrow-pill">20 Jaar Vakmanschap · Apeldoorn &amp; Veluwe</div>
-        <h1>Monumentaal &amp; ambachtelijk <em>schilderwerk</em> met oog voor detail</h1>
+        <h1>Monumentaal &amp; ambachtelijk <em>schilderwerk</em> met spiegelglad resultaat</h1>
         <p class="hero-lead">Al 20 jaar uw gediplomeerde schilder in Apeldoorn en omgeving. Gespecialiseerd in monumentale panden, duurzaam buiten- en binnenschilderwerk en vakkundig houtrotherstel.</p>
         <div class="hero-actions">
-          <a href="#prijsindicatie" class="btn btn-brass">Bereken prijsindicatie →</a>
+          <a href="#prijsindicatie" class="btn btn-ochre">Bereken prijsindicatie →</a>
           <a href="tel:+31625076556" class="btn btn-glass">Bel 06 25076556</a>
         </div>
         <div class="hero-meta">
@@ -1024,7 +1103,7 @@
         </div>
         <div>
           <strong>Gediplomeerde schilders</strong>
-          <span>A-merk verf &amp; strakke voorbewerking</span>
+          <span>A-merk lakken &amp; strakke voorbewerking</span>
         </div>
       </div>
       <div class="auth-item">
@@ -1033,7 +1112,7 @@
         </div>
         <div>
           <strong>Monumentaal specialist</strong>
-          <span>Respect voor historisch hout- &amp; lijstwerk</span>
+          <span>Behoud van karakter &amp; historisch houtwerk</span>
         </div>
       </div>
       <div class="auth-item">
@@ -1047,21 +1126,21 @@
       </div>
     </section>
 
-    <!-- 4 Specialismen -->
+    <!-- 4 Specialismen met ECHTE Onink projectfoto's -->
     <section id="specialismen" class="section no-border">
-      <div class="section-eyebrow">Specialismen</div>
-      <h2 class="section-title">Ambachtelijk schilderwerk dat jarenlang meegaat</h2>
-      <p class="section-sub">Van karakteristieke jaren-30 woningen en monumentale villa's tot modern binnenschilderwerk — altijd strak voorbewerkt en netjes opgeleverd.</p>
+      <div class="section-eyebrow">Eigen werk &amp; specialismen</div>
+      <h2 class="section-title">Vakwerk dat u van dichtbij mag bekijken</h2>
+      <p class="section-sub">Van monumentale villa's in Apeldoorn en spiegelglad hoogglans lakwerk tot strak buitenschilderwerk en duurzaam houtrotherstel — volledig uitgevoerd door Onink Schilderwerken.</p>
 
       <div class="services-grid">
         <article class="service-card">
           <div class="service-img">
-            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" alt="Monumentale panden schilderwerk door Onink Schilderwerken" loading="lazy" />
+            <img src="./assets/project-4.jpg" alt="Monumentale bakstenen villa met donkergroen en crème schilderwerk door Onink Schilderwerken" style="object-position: center 45%;" loading="lazy" />
             <span class="service-badge">Specialisme</span>
           </div>
           <div class="service-body">
             <h3>Monumentale panden</h3>
-            <p>Historische panden vragen om kennis van authentieke ondergronden, lijnolie- en ademende verfsystemen en behoud van originele profielen en sierlijsten.</p>
+            <p>Historische panden vragen om kennis van authentieke ondergronden, traditionele kleurcombinaties en behoud van originele profielen, kozijnen en sierlijsten.</p>
             <ul class="service-points">
               <li>Erfgoed-kleuradvies</li>
               <li>Authentieke afwerking</li>
@@ -1073,15 +1152,15 @@
 
         <article class="service-card">
           <div class="service-img">
-            <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1200&q=80" alt="Buitenschilderwerk kozijnen en gevels in Apeldoorn" loading="lazy" />
-            <span class="service-badge">Bescherming</span>
+            <img src="./assets/project-1.jpg" alt="Onink schilder aan het werk op houten gevel met witte kozijnen" style="object-position: center 28%;" loading="lazy" />
+            <span class="service-badge">Buitenwerk</span>
           </div>
           <div class="service-body">
             <h3>Buitenschilderwerk</h3>
-            <p>Optimale bescherming tegen zon, regen en vorst voor kozijnen, deuren, boeidelen en dakkapellen. Grondig geschuurd, gegrond en afgelakt met hoogglans of zijdeglans A-merk lak.</p>
+            <p>Langdurige bescherming tegen zon, regen en vorst voor houten gevels, kozijnen, deuren en dakgoten. Grondig voorbewerkt en afgelakt met duurzame A-merk lakken.</p>
             <ul class="service-points">
-              <li>Kozijnen &amp; deuren</li>
-              <li>Boeidelen &amp; dakgoten</li>
+              <li>Kozijnen &amp; gevels</li>
+              <li>Boeidelen &amp; deuren</li>
               <li>Weerbestendige lakken</li>
             </ul>
             <a href="#prijsindicatie" class="service-link">Bereken buitenschilderwerk →</a>
@@ -1090,15 +1169,15 @@
 
         <article class="service-card">
           <div class="service-img">
-            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" alt="Binnenschilderwerk wanden plafonds en trappen" loading="lazy" />
-            <span class="service-badge">Interieur</span>
+            <img src="./assets/project-2.jpg" alt="Spiegelglad hoogglans donkergroen gelakte monumentale voordeur door Onink Schilderwerken" style="object-position: center 38%;" loading="lazy" />
+            <span class="service-badge">Hoogglans &amp; Binnen</span>
           </div>
           <div class="service-body">
-            <h3>Binnenschilderwerk</h3>
-            <p>Strakke wanden, streeploze plafonds, slijtvaste trappen en zijdeglans binnendeuren. Wij werken stofarm, dekken alles zorgvuldig af en laten uw woning schoon achter.</p>
+            <h3>Hoogglans lakwerk &amp; binnenschilderwerk</h3>
+            <p>Een spiegelgladde monumentale voordeur, strakke trappen, binnendeuren en wanden. Wij schuren stofarm, werken met vaste hand en leveren uw woning schoon op.</p>
             <ul class="service-points">
+              <li>Spiegelglad hoogglans</li>
               <li>Wanden &amp; plafonds</li>
-              <li>Trappen &amp; kozijnen</li>
               <li>Stofarm gewerkt</li>
             </ul>
             <a href="#prijsindicatie" class="service-link">Bereken binnenschilderwerk →</a>
@@ -1107,16 +1186,16 @@
 
         <article class="service-card">
           <div class="service-img">
-            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1200&q=80" alt="Houtrotherstel en timmerwerk Apeldoorn" loading="lazy" />
-            <span class="service-badge">Duurzaam herstel</span>
+            <img src="./assets/project-3.jpg" alt="Detailopname van strak gelakt donkergroen en crème raamkozijn door Onink Schilderwerken" style="object-position: center 50%;" loading="lazy" />
+            <span class="service-badge">Detailwerk &amp; Herstel</span>
           </div>
           <div class="service-body">
-            <h3>Houtrotherstel &amp; timmerwerk</h3>
-            <p>Aangetaste kozijnen of dorpels hoeven zelden volledig vervangen te worden. Wij frezen houtrot vakkundig uit, herstellen met 2-componenten epoxy of nieuw deelvervangend houtwerk.</p>
+            <h3>Detailwerk &amp; houtrotherstel</h3>
+            <p>Het verschil zit in de onderdorpel en de strakke besnijding. Aangetast houtwerk herstellen wij duurzaam met 2-componenten epoxy of deelvervanging — volledig onzichtbaar afgewerkt.</p>
             <ul class="service-points">
               <li>Epoxy houtrotreparatie</li>
+              <li>Strak besnijwerk</li>
               <li>Deelvervanging kozijnen</li>
-              <li>Direct overschilderbaar</li>
             </ul>
             <a href="#prijsindicatie" class="service-link">Laat houtrot beoordelen →</a>
           </div>
@@ -1124,79 +1203,95 @@
       </div>
     </section>
 
-    <!-- Nieuw Merk- & Logo-concept Showcase -->
+    <!-- Nieuw Merk- & Logo-concept Showcase (Direct gebaseerd op zijn huidige logo!) -->
     <section id="merkidentiteit" class="section no-border" style="padding-top:16px;">
       <div class="brand-showcase">
-        <div class="section-eyebrow" style="color:var(--brass-light);">Exclusief voorstel voor Onink Schilderwerken</div>
-        <h2 class="section-title">Nieuw Merk- &amp; Logo-concept</h2>
-        <p class="section-sub">Een tijdloos erfgoed-monogram dat direct past bij 20 jaar vakmanschap en monumentale panden. Hieronder ziet u hoe de nieuwe huisstijl direct tot leven komt op drukwerk, gevelborden en uw werkbus.</p>
+        <div class="section-eyebrow" style="color:var(--ochre-light);">Exclusief voorstel voor Onink Schilderwerken</div>
+        <h2 class="section-title">Verfijnd Logo- &amp; Merkconcept</h2>
+        <p class="section-sub">Uw huidige oker-gouden kleur en het herkenbare verfblik met kwast zijn sterk — we hebben precies dat DNA behouden, maar omgezet naar een strak, minimalistisch en tijdloos embleem dat op elke werkbus en offerte staat als een huis.</p>
 
-        <div class="mockup-grid">
-          <!-- Mockup 1: Light Stationery -->
-          <div class="mockup-card">
-            <div class="mockup-stage stage-light">
-              <svg width="56" height="56" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="44" height="44" rx="10" fill="#13231d"/>
-                <path d="M9 38V21C9 12.7157 15.7157 6 24 6C32.2843 6 39 12.7157 39 21V38" stroke="#b88b4a" stroke-width="1.4"/>
-                <circle cx="24" cy="24" r="9.5" stroke="#d6b177" stroke-width="2.1"/>
-                <path d="M20.5 31.5L28.5 16.5" stroke="#b88b4a" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M13 38H35" stroke="#b88b4a" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;letter-spacing:0.16em;margin-top:12px;color:#13231d;">ONINK</div>
-              <div style="font-size:9.5px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#b88b4a;">SCHILDERWERKEN</div>
-              <div class="stationery-rule"></div>
-              <div class="stationery-foot">Goudsmidshoeve 11 · Apeldoorn</div>
+        <!-- 1. Voor -> Na Vergelijking -->
+        <div class="compare-card">
+          <div class="compare-grid">
+            <div class="compare-box">
+              <span class="compare-pill pill-old">Huidig logo</span>
+              <img src="./assets/current-logo.png" alt="Huidig logo van Onink Schilderwerken" class="current-logo-img" />
             </div>
-            <div class="mockup-info">
-              <h3>1. Lichte variant</h3>
-              <p>Strak en representatief op offertes, facturen, briefpapier en e-mailhandtekeningen.</p>
+
+            <div class="compare-arrow" aria-hidden="true">→</div>
+
+            <div class="compare-box new-box">
+              <span class="compare-pill pill-new">Verfijnd voorstel</span>
+              <div style="display:inline-flex;align-items:center;gap:14px;margin-top:14px;">
+                <svg width="56" height="56" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="44" height="44" rx="11" fill="#15231e"/>
+                  <path d="M18 14L34.5 9.5C35.8 9.15 37 10.1 37 11.45C37 12.4 36.35 13.2 35.4 13.45L21 17.5" stroke="#e0b44c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <ellipse cx="23.5" cy="18.5" rx="10.5" ry="2.8" stroke="#f7f4ed" stroke-width="1.8"/>
+                  <path d="M13 18.5V34.5C13 36.2 17.7 37.5 23.5 37.5C29.3 37.5 34 36.2 34 34.5V18.5" stroke="#f7f4ed" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M12 22.5C12 27.2 17.2 30.2 23.5 30.2C29.8 30.2 35 27.2 35 22.5" stroke="#f7f4ed" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M23.5 20.5V31.5C23.5 32.9 24.6 34 26 34C27.4 34 28.5 32.9 28.5 31.5V20.2" fill="#c89624"/>
+                  <circle cx="26" cy="31.5" r="2.5" fill="#e0b44c"/>
+                </svg>
+                <div style="text-align:left;line-height:1;">
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;letter-spacing:0.12em;color:#15231e;">ONINK</div>
+                  <div style="font-size:10.5px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#c89624;margin-top:4px;">SCHILDERWERKEN</div>
+                </div>
+              </div>
             </div>
           </div>
+          <div class="compare-caption">
+            <span><strong>1. Voor → Na vergelijking:</strong> Herkenbaar oker-goud &amp; verfblik-DNA, maar strakker, schaalbaar in vector en direct tijdloos.</span>
+            <span>Geschikt voor offertes, briefpapier &amp; e-mail</span>
+          </div>
+        </div>
 
-          <!-- Mockup 2: Dark Heritage -->
+        <!-- 2. Donkere erfgoed-variant & 3. Bedrijfsbus / Werkkleding -->
+        <div class="mockup-grid-2">
           <div class="mockup-card">
             <div class="mockup-stage stage-dark">
-              <svg width="56" height="56" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="44" height="44" rx="10" fill="#0b1612" stroke="#b88b4a" stroke-width="1.4"/>
-                <path d="M9 38V21C9 12.7157 15.7157 6 24 6C32.2843 6 39 12.7157 39 21V38" stroke="#b88b4a" stroke-width="1.4"/>
-                <circle cx="24" cy="24" r="9.5" stroke="#d6b177" stroke-width="2.1"/>
-                <path d="M20.5 31.5L28.5 16.5" stroke="#b88b4a" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M13 38H35" stroke="#b88b4a" stroke-width="1.4" stroke-linecap="round"/>
+              <svg width="58" height="58" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="44" height="44" rx="11" fill="#0c1612" stroke="#c89624" stroke-width="1.5"/>
+                <path d="M18 14L34.5 9.5C35.8 9.15 37 10.1 37 11.45C37 12.4 36.35 13.2 35.4 13.45L21 17.5" stroke="#e0b44c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="23.5" cy="18.5" rx="10.5" ry="2.8" stroke="#f7f4ed" stroke-width="1.8"/>
+                <path d="M13 18.5V34.5C13 36.2 17.7 37.5 23.5 37.5C29.3 37.5 34 36.2 34 34.5V18.5" stroke="#f7f4ed" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M12 22.5C12 27.2 17.2 30.2 23.5 30.2C29.8 30.2 35 27.2 35 22.5" stroke="#f7f4ed" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M23.5 20.5V31.5C23.5 32.9 24.6 34 26 34C27.4 34 28.5 32.9 28.5 31.5V20.2" fill="#c89624"/>
+                <circle cx="26" cy="31.5" r="2.5" fill="#e0b44c"/>
               </svg>
-              <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;letter-spacing:0.16em;margin-top:12px;color:#ffffff;">ONINK</div>
-              <div style="font-size:9.5px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#d6b177;">SCHILDERWERKEN</div>
-              <div class="plaque-tag">Monumentaal &amp; Vakwerk · Sinds 2006</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:29px;font-weight:700;letter-spacing:0.15em;margin-top:12px;color:#ffffff;">ONINK</div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:#e0b44c;">SCHILDERWERKEN</div>
+              <div class="plaque-tag">Monumentaal &amp; Vakwerk · Apeldoorn</div>
             </div>
             <div class="mockup-info">
               <h3>2. Donkere erfgoed-variant</h3>
-              <p>Luxe grachtengroen &amp; messing uitstraling voor website, steigerdoeken en gevelborden.</p>
+              <p>Diep monumentengroen met oker-goud accent — ideaal voor de website, steigerdoeken en gevelborden.</p>
             </div>
           </div>
 
-          <!-- Mockup 3: Van Door / Workwear Badge -->
           <div class="mockup-card">
             <div class="mockup-stage stage-van">
               <div class="van-door">
                 <div style="display:flex;align-items:center;gap:12px;">
-                  <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                    <rect x="2" y="2" width="44" height="44" rx="10" fill="#13231d" stroke="#d6b177" stroke-width="1.6"/>
-                    <path d="M9 38V21C9 12.7157 15.7157 6 24 6C32.2843 6 39 12.7157 39 21V38" stroke="#b88b4a" stroke-width="1.4"/>
-                    <circle cx="24" cy="24" r="9.5" stroke="#d6b177" stroke-width="2.1"/>
-                    <path d="M20.5 31.5L28.5 16.5" stroke="#b88b4a" stroke-width="1.6" stroke-linecap="round"/>
-                    <path d="M13 38H35" stroke="#b88b4a" stroke-width="1.4" stroke-linecap="round"/>
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="44" height="44" rx="11" fill="#15231e" stroke="#e0b44c" stroke-width="1.5"/>
+                    <path d="M18 14L34.5 9.5C35.8 9.15 37 10.1 37 11.45C37 12.4 36.35 13.2 35.4 13.45L21 17.5" stroke="#e0b44c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <ellipse cx="23.5" cy="18.5" rx="10.5" ry="2.8" stroke="#f7f4ed" stroke-width="1.8"/>
+                    <path d="M13 18.5V34.5C13 36.2 17.7 37.5 23.5 37.5C29.3 37.5 34 36.2 34 34.5V18.5" stroke="#f7f4ed" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M23.5 20.5V31.5C23.5 32.9 24.6 34 26 34C27.4 34 28.5 32.9 28.5 31.5V20.2" fill="#c89624"/>
+                    <circle cx="26" cy="31.5" r="2.5" fill="#e0b44c"/>
                   </svg>
                   <div style="text-align:left;">
-                    <div style="font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:700;letter-spacing:0.14em;line-height:1;">ONINK</div>
-                    <div style="font-size:8.5px;font-weight:700;letter-spacing:0.2em;color:#d6b177;margin-top:3px;">SCHILDERWERKEN</div>
+                    <div style="font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;letter-spacing:0.13em;line-height:1;">ONINK</div>
+                    <div style="font-size:9px;font-weight:700;letter-spacing:0.22em;color:#e0b44c;margin-top:3px;">SCHILDERWERKEN</div>
                   </div>
                 </div>
-                <div class="van-meta">06 25076556 · APELDOORN</div>
-                <div class="van-pill">Erkend Leerbedrijf</div>
+                <div class="van-meta">06 25076556 · onink-schilderwerken.nl</div>
+                <div class="van-pill">Erkend Leerbedrijf · Apeldoorn</div>
               </div>
             </div>
             <div class="mockup-info">
               <h3>3. Bedrijfsbus &amp; werkkleding</h3>
-              <p>Direct herkenbaar op een donkergroene werkbus of geborduurd op polo's en werkjassen.</p>
+              <p>Haarscherp te snijden in folie voor op de bus of te borduren op polo's en werkjassen.</p>
             </div>
           </div>
         </div>
@@ -1264,7 +1359,7 @@
                 <input type="tel" id="q-tel" class="calc-input" placeholder="Telefoonnummer of WhatsApp" required />
                 <input type="text" id="q-plaats" class="calc-input" placeholder="Woonplaats (bijv. Apeldoorn, Ugchelen, Vaassen)" required />
               </div>
-              <button type="submit" class="btn btn-brass" style="width:100%;">Vraag exacte offerte aan →</button>
+              <button type="submit" class="btn btn-ochre" style="width:100%;">Vraag exacte offerte aan →</button>
               <div id="quote-confirm"></div>
             </form>
           </div>
@@ -1272,18 +1367,21 @@
       </div>
     </section>
 
-    <!-- Werken & Leren bij Onink (Erkend Leerbedrijf) -->
+    <!-- Werken & Leren bij Onink (Erkend Leerbedrijf + Official SBB Badge) -->
     <section id="leerbedrijf" class="section no-border" style="padding-top:12px;">
       <div class="leerbedrijf-banner">
+        <div class="leer-badge-wrap">
+          <img src="./assets/erkend-leerbedrijf.png" alt="Officieel Erkend Leerbedrijf vignet — Onink Schilderwerken" loading="lazy" />
+        </div>
         <div>
           <span class="leer-tag">SBB Erkend Leerbedrijf · Apeldoorn</span>
           <h2>Werken &amp; Leren bij Onink Schilderwerken</h2>
           <p>Wij geloven in de volgende generatie vakmensen. Volg je een schildersopleiding (vanaf niveau 2) en wil je het vak leren op bijzondere projecten en monumentale panden in regio Apeldoorn?</p>
-          <p style="margin-bottom:0;">Bij ons werk je samen met gediplomeerde schilders met 20 jaar ervaring — van strak lakwerk tot echt houtrotherstel.</p>
+          <p style="margin-bottom:0;">Bij ons werk je samen met gediplomeerde schilders met 20 jaar ervaring — van spiegelglad lakwerk tot echt houtrotherstel.</p>
         </div>
         <div class="leer-actions">
           <a href="https://wa.me/31625076556?text=Hoi%20Onink%20Schilderwerken%2C%20ik%20heb%20interesse%20in%20een%20leerplek%20vanaf%20niveau%202." target="_blank" rel="noopener" class="btn btn-forest">App direct over een leerplek</a>
-          <a href="mailto:info@onink-schilderwerken.nl?subject=Leerplek%20schilder%20niveau%202%2B" class="btn btn-outline">Mail naar info@onink-schilderwerken.nl</a>
+          <a href="mailto:info@onink-schilderwerken.nl?subject=Leerplek%20schilder%20niveau%202%2B" class="btn btn-outline">Mail info@onink-schilderwerken.nl</a>
         </div>
       </div>
 
@@ -1299,12 +1397,13 @@
       <div class="footer-grid">
         <div>
           <a href="#" class="logo-lockup">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <rect x="2" y="2" width="44" height="44" rx="10" fill="#13231d" stroke="#b88b4a" stroke-width="1.4"/>
-              <path d="M9 38V21C9 12.7157 15.7157 6 24 6C32.2843 6 39 12.7157 39 21V38" stroke="#b88b4a" stroke-width="1.4"/>
-              <circle cx="24" cy="24" r="9.5" stroke="#d6b177" stroke-width="2.1"/>
-              <path d="M20.5 31.5L28.5 16.5" stroke="#b88b4a" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M13 38H35" stroke="#b88b4a" stroke-width="1.4" stroke-linecap="round"/>
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="44" height="44" rx="11" fill="#15231e" stroke="#c89624" stroke-width="1.4"/>
+              <path d="M18 14L34.5 9.5C35.8 9.15 37 10.1 37 11.45C37 12.4 36.35 13.2 35.4 13.45L21 17.5" stroke="#e0b44c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="23.5" cy="18.5" rx="10.5" ry="2.8" stroke="#f7f4ed" stroke-width="1.8"/>
+              <path d="M13 18.5V34.5C13 36.2 17.7 37.5 23.5 37.5C29.3 37.5 34 36.2 34 34.5V18.5" stroke="#f7f4ed" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M23.5 20.5V31.5C23.5 32.9 24.6 34 26 34C27.4 34 28.5 32.9 28.5 31.5V20.2" fill="#c89624"/>
+              <circle cx="26" cy="31.5" r="2.5" fill="#e0b44c"/>
             </svg>
             <span class="logo-text">
               <span class="logo-wordmark">ONINK</span>
@@ -1326,7 +1425,7 @@
           <h4>Direct naar</h4>
           <a href="#specialismen">Monumentale panden</a>
           <a href="#specialismen">Buiten- &amp; binnenschilderwerk</a>
-          <a href="#merkidentiteit">Nieuw logo-concept</a>
+          <a href="#merkidentiteit">Verfijnd logo-concept</a>
           <a href="#prijsindicatie">Prijsindicatie berekenen</a>
           <a href="#leerbedrijf">Erkend Leerbedrijf</a>
         </div>
@@ -1341,7 +1440,7 @@
 
   <div class="mobile-sticky">
     <a href="tel:+31625076556" class="btn btn-forest">Bel 06 25076556</a>
-    <a href="#prijsindicatie" class="btn btn-brass">Prijsindicatie →</a>
+    <a href="#prijsindicatie" class="btn btn-ochre">Prijsindicatie →</a>
   </div>
 
   <script>
@@ -1462,7 +1561,7 @@
         } else if (files.length === 1) {
           uploadStatus.textContent = '1 foto toegevoegd: ' + files[0].name;
         } else {
-          uploadStatus.textContent = files.length + ' foto\'s toegevoegd (' + files.map((f) => f.name).slice(0, 2).join(', ') + (files.length > 2 ? '…' : '') + ')';
+          uploadStatus.textContent = files.length + " foto's toegevoegd (" + files.map((f) => f.name).slice(0, 2).join(', ') + (files.length > 2 ? '…' : '') + ')';
         }
       });
 
