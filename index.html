@@ -3,123 +3,554 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marketing Monks — Live Demo Overzicht</title>
+  <title>Marketing Monks — Live Demo Overzicht (34)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background:#f7f5f0; color:#181816; padding:48px 24px; }
-    .wrap { max-width:960px; margin:0 auto; }
-    h1 { font-size:32px; margin-bottom:8px; }
-    .sub { color:#625f58; margin-bottom:32px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
-    .card { display:block; background:#fff; border:1px solid #e5e1d8; border-radius:14px; padding:22px; text-decoration:none; color:inherit; transition:transform .15s, box-shadow .15s; }
-    .card:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(0,0,0,.07); }
-    .tag { font-size:11px; font-weight:700; color:#c45525; letter-spacing:.08em; margin-bottom:8px; }
-    .card h3 { font-size:18px; margin-bottom:6px; }
-    .card p { font-size:13px; color:#666; margin-bottom:14px; }
-    .open { font-size:13px; font-weight:600; color:#1f4d36; }
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #161817;
+      --muted: #5d5b54;
+      --accent: #c45525;
+      --border: #e5e1d8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 44px 22px 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .back-link:hover { border-color: var(--ink); }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4.5vw, 44px);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .sub { color: var(--muted); margin-bottom: 26px; font-size: 15.5px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 34px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .niche-group { margin-bottom: 38px; }
+    .niche-group.hidden { display: none; }
+    .group-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .group-header h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 25px;
+      font-weight: 400;
+    }
+    .group-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+      border-color: #d2ccc0;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .city { font-size: 12px; color: var(--muted); text-align: right; }
+    .card h3 { font-size: 17.5px; margin-bottom: 5px; font-weight: 600; }
+    .card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
+    .open { font-size: 13.5px; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Marketing Monks — Live Demo Overzicht</h1>
-    <p class="sub">Alle gegenereerde klant-concepten op één plek voor marketing-monks.nl.</p>
-    <div class="grid">
-        <a class="card" href="./loek-barte/index.html">
-          <div class="tag">HOVENIER · Utrecht &amp; Tienhoven</div>
-          <h3>Hoveniersbedrijf Loek Barte</h3>
-          <p>info@hovenierloekbarte.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+    <div class="topbar">
+      <a href="https://marketing-monks.nl" class="brand">Marketing Monks<span>.</span></a>
+      <a href="../website/index.html" class="back-link">← Naar WaaS Overzicht</a>
+    </div>
+    <h1>Live Demo Overzicht</h1>
+    <p class="sub">34 op maat gemaakte vakman-websites gegroepeerd per branche voor <strong>marketing-monks.nl</strong>.</p>
+    <div class="filters" role="tablist" aria-label="Filter op branche">
+      <button type="button" class="filter-btn active" data-niche="all">Alle (34)</button><button type="button" class="filter-btn" data-niche="hovenier">Hovenier (7)</button><button type="button" class="filter-btn" data-niche="schilder">Schilder (4)</button><button type="button" class="filter-btn" data-niche="loodgieter">Loodgieter (6)</button><button type="button" class="filter-btn" data-niche="dakdekker">Dakdekker (4)</button><button type="button" class="filter-btn" data-niche="stukadoor">Stukadoor (5)</button><button type="button" class="filter-btn" data-niche="bouw">Bouw &amp; Renovatie (4)</button><button type="button" class="filter-btn" data-niche="elektricien">Elektricien (4)</button>
+    </div>
+    
+            <section class="niche-group" data-niche="hovenier">
+              <div class="group-header">
+                <h2>Hovenier</h2>
+                <span class="group-count">7 demo's</span>
+              </div>
+              <div class="grid">
+            <a class="card" href="./loek-barte/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e4efe8;color:#1f4d36;">Hovenier</span>
+                <span class="city">Utrecht &amp; Tienhoven</span>
+              </div>
+              <h3>Hoveniersbedrijf Loek Barte</h3>
+              <p>info@hovenierloekbarte.nl</p>
+              <span class="open" style="color:#1f4d36;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./uijttewaal-tuinen/index.html">
-          <div class="tag">HOVENIER · Amersfoort en omgeving</div>
-          <h3>Uijttewaal Tuinen</h3>
-          <p>info@uijttewaaltuinen.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./uijttewaal-tuinen/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e4efe8;color:#1f4d36;">Hovenier</span>
+                <span class="city">Amersfoort en omgeving</span>
+              </div>
+              <h3>Uijttewaal Tuinen</h3>
+              <p>info@uijttewaaltuinen.nl</p>
+              <span class="open" style="color:#1f4d36;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./haarlem-schilders/index.html">
-          <div class="tag">SCHILDER · Haarlem en omgeving</div>
-          <h3>Haarlem Schilders</h3>
-          <p>info@haarlemschilders.com</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./arjan-van-der-veen/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e4efe8;color:#1f4d36;">Hovenier</span>
+                <span class="city">Zwolle en omgeving</span>
+              </div>
+              <h3>Arjan van der Veen Tuinen</h3>
+              <p>info@arjanvanderveen.nl</p>
+              <span class="open" style="color:#1f4d36;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./arjan-van-der-veen/index.html">
-          <div class="tag">HOVENIER · Zwolle en omgeving</div>
-          <h3>Arjan van der Veen Tuinen</h3>
-          <p>info@arjanvanderveen.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./eduard-tuinen/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e4efe8;color:#1f4d36;">Hovenier</span>
+                <span class="city">Zwolle, Kampen &amp; Hasselt</span>
+              </div>
+              <h3>Eduard Tuinen</h3>
+              <p>info@eduardtuinen.nl</p>
+              <span class="open" style="color:#1f4d36;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./eduard-tuinen/index.html">
-          <div class="tag">HOVENIER · Zwolle, Kampen &amp; Hasselt</div>
-          <h3>Eduard Tuinen</h3>
-          <p>info@eduardtuinen.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./bijsterveld-hoveniers/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e4efe8;color:#1f4d36;">Hovenier</span>
+                <span class="city">Eindhoven en omgeving</span>
+              </div>
+              <h3>Bijsterveld Hoveniers</h3>
+              <p>info@bijsterveldhoveniers.nl</p>
+              <span class="open" style="color:#1f4d36;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./ketelkompas/index.html">
-          <div class="tag">LOODGIETER · Utrecht en omgeving</div>
-          <h3>KetelKompas Utrecht</h3>
-          <p>info@ketelkompas.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./hw-mollema-hoveniers/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e4efe8;color:#1f4d36;">Hovenier</span>
+                <span class="city">Groningen en omgeving</span>
+              </div>
+              <h3>H.W. Mollema Hoveniersbedrijf</h3>
+              <p>info@hwmollema.nl</p>
+              <span class="open" style="color:#1f4d36;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./loodgieters-amersfoort/index.html">
-          <div class="tag">LOODGIETER · Amersfoort, Leusden &amp; Bunschoten</div>
-          <h3>Loodgieters Amersfoort</h3>
-          <p>info@loodgieters-amersfoort.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./hans-verstraaten-hoveniers/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e4efe8;color:#1f4d36;">Hovenier</span>
+                <span class="city">Eindhoven en omgeving</span>
+              </div>
+              <h3>Hans Verstraaten Hoveniers</h3>
+              <p>info@hansverstraatenhoveniers.nl</p>
+              <span class="open" style="color:#1f4d36;">Open live demo →</span>
+            </a></div>
+            </section>
+            <section class="niche-group" data-niche="schilder">
+              <div class="group-header">
+                <h2>Schilder</h2>
+                <span class="group-count">4 demo's</span>
+              </div>
+              <div class="grid">
+            <a class="card" href="./haarlem-schilders/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e6ecf3;color:#1d2d44;">Schilder</span>
+                <span class="city">Haarlem en omgeving</span>
+              </div>
+              <h3>Haarlem Schilders</h3>
+              <p>info@haarlemschilders.com</p>
+              <span class="open" style="color:#1d2d44;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./rood-installaties/index.html">
-          <div class="tag">LOODGIETER · Haarlem en omgeving</div>
-          <h3>Loodgieters- &amp; Installatiebedrijf ROOD</h3>
-          <p>info@roodinstallaties.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./schildersbedrijf-klappe/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e6ecf3;color:#1d2d44;">Schilder</span>
+                <span class="city">Zwolle en omgeving</span>
+              </div>
+              <h3>Schildersbedrijf Klappe</h3>
+              <p>info@schildersbedrijfklappe.nl</p>
+              <span class="open" style="color:#1d2d44;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./van-der-heijden-dak/index.html">
-          <div class="tag">DAKDEKKER · Den Bosch en omgeving</div>
-          <h3>Van der Heijden Dakrenovatie</h3>
-          <p>info@dakenrenovatie.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./fischer-schilderwerk/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e6ecf3;color:#1d2d44;">Schilder</span>
+                <span class="city">Alkmaar en omgeving</span>
+              </div>
+              <h3>FISCHER Schilderwerk</h3>
+              <p>info@fischerschilderwerk.nl</p>
+              <span class="open" style="color:#1d2d44;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./stucdienst-utrecht/index.html">
-          <div class="tag">STUKADOOR · Utrecht en omgeving</div>
-          <h3>Stukadoorsbedrijf Stucdienst</h3>
-          <p>info@stucdienst.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./schildersbedrijf-pover/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e6ecf3;color:#1d2d44;">Schilder</span>
+                <span class="city">Alkmaar en omgeving</span>
+              </div>
+              <h3>Schildersbedrijf Pover</h3>
+              <p>info@schildersbedrijfpover.nl</p>
+              <span class="open" style="color:#1d2d44;">Open live demo →</span>
+            </a></div>
+            </section>
+            <section class="niche-group" data-niche="loodgieter">
+              <div class="group-header">
+                <h2>Loodgieter</h2>
+                <span class="group-count">6 demo's</span>
+              </div>
+              <div class="grid">
+            <a class="card" href="./ketelkompas/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e2eef6;color:#0f3d5e;">Loodgieter</span>
+                <span class="city">Utrecht en omgeving</span>
+              </div>
+              <h3>KetelKompas Utrecht</h3>
+              <p>info@ketelkompas.nl</p>
+              <span class="open" style="color:#0f3d5e;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./stukadoor-haarlem/index.html">
-          <div class="tag">STUKADOOR · Haarlem &amp; Zuid-Kennemerland</div>
-          <h3>Stukadoor Haarlem &amp; Zuid-Kennemerland</h3>
-          <p>info@stucadoorhaarlem.net</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./loodgieters-amersfoort/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e2eef6;color:#0f3d5e;">Loodgieter</span>
+                <span class="city">Amersfoort, Leusden &amp; Bunschoten</span>
+              </div>
+              <h3>Loodgieters Amersfoort</h3>
+              <p>info@loodgieters-amersfoort.nl</p>
+              <span class="open" style="color:#0f3d5e;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./stukadoor-breda/index.html">
-          <div class="tag">STUKADOOR · Breda en omgeving</div>
-          <h3>Stukadoor Breda</h3>
-          <p>info@stukadoor-breda.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./rood-installaties/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e2eef6;color:#0f3d5e;">Loodgieter</span>
+                <span class="city">Haarlem en omgeving</span>
+              </div>
+              <h3>Loodgieters- &amp; Installatiebedrijf ROOD</h3>
+              <p>info@roodinstallaties.nl</p>
+              <span class="open" style="color:#0f3d5e;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./bouwbedrijf-veldrijk/index.html">
-          <div class="tag">BOUW · Utrecht, Maartensdijk &amp; Amersfoort</div>
-          <h3>Bouwbedrijf Veldrijk</h3>
-          <p>info@bouwbedrijfveldrijk.nl</p>
-          <span class="open">Open live demo →</span>
-        </a>
+            <a class="card" href="./kr-loodgieters/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e2eef6;color:#0f3d5e;">Loodgieter</span>
+                <span class="city">Den Haag &amp; Rotterdam</span>
+              </div>
+              <h3>KR Loodgieters</h3>
+              <p>info@krloodgieters.nl</p>
+              <span class="open" style="color:#0f3d5e;">Open live demo →</span>
+            </a>
 
-        <a class="card" href="./bouwbedrijf-bamab/index.html">
-          <div class="tag">BOUW · Haarlem, Amersfoort &amp; Utrecht</div>
-          <h3>BAMAB Bouwbedrijf</h3>
-          <p>info@bouwbedrijfbamab.nl</p>
-          <span class="open">Open live demo →</span>
-        </a></div>
+            <a class="card" href="./de-nie-installatietechniek/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e2eef6;color:#0f3d5e;">Loodgieter</span>
+                <span class="city">Leiden en omgeving</span>
+              </div>
+              <h3>De Nie Installatietechniek</h3>
+              <p>info@denie.nl</p>
+              <span class="open" style="color:#0f3d5e;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./loodgieter-erasmus/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e2eef6;color:#0f3d5e;">Loodgieter</span>
+                <span class="city">Rotterdam &amp; Rijnmond</span>
+              </div>
+              <h3>Loodgietersbedrijf Loodgieter Erasmus</h3>
+              <p>info@loodgieter-erasmus.nl</p>
+              <span class="open" style="color:#0f3d5e;">Open live demo →</span>
+            </a></div>
+            </section>
+            <section class="niche-group" data-niche="dakdekker">
+              <div class="group-header">
+                <h2>Dakdekker</h2>
+                <span class="group-count">4 demo's</span>
+              </div>
+              <div class="grid">
+            <a class="card" href="./van-der-heijden-dak/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#eceae6;color:#2b2d30;">Dakdekker</span>
+                <span class="city">Den Bosch en omgeving</span>
+              </div>
+              <h3>Van der Heijden Dakrenovatie</h3>
+              <p>info@dakenrenovatie.nl</p>
+              <span class="open" style="color:#2b2d30;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./wildhagen-dakdekkers/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#eceae6;color:#2b2d30;">Dakdekker</span>
+                <span class="city">Breda &amp; Tilburg</span>
+              </div>
+              <h3>Wildhagen Dakdekkers</h3>
+              <p>info@wildhagen-dakdekkers.nl</p>
+              <span class="open" style="color:#2b2d30;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./top-dakrenovaties/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#eceae6;color:#2b2d30;">Dakdekker</span>
+                <span class="city">Tilburg en omgeving</span>
+              </div>
+              <h3>Top Dakrenovaties</h3>
+              <p>info@topdakrenovaties.nl</p>
+              <span class="open" style="color:#2b2d30;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./dakdekker-040/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#eceae6;color:#2b2d30;">Dakdekker</span>
+                <span class="city">Eindhoven en omstreken</span>
+              </div>
+              <h3>Dakdekker040</h3>
+              <p>info@dakdekker040.nl</p>
+              <span class="open" style="color:#2b2d30;">Open live demo →</span>
+            </a></div>
+            </section>
+            <section class="niche-group" data-niche="stukadoor">
+              <div class="group-header">
+                <h2>Stukadoor</h2>
+                <span class="group-count">5 demo's</span>
+              </div>
+              <div class="grid">
+            <a class="card" href="./stucdienst-utrecht/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#efeae3;color:#3d352e;">Stukadoor</span>
+                <span class="city">Utrecht en omgeving</span>
+              </div>
+              <h3>Stukadoorsbedrijf Stucdienst</h3>
+              <p>info@stucdienst.nl</p>
+              <span class="open" style="color:#3d352e;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./stukadoor-haarlem/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#efeae3;color:#3d352e;">Stukadoor</span>
+                <span class="city">Haarlem &amp; Zuid-Kennemerland</span>
+              </div>
+              <h3>Stukadoor Haarlem &amp; Zuid-Kennemerland</h3>
+              <p>info@stucadoorhaarlem.net</p>
+              <span class="open" style="color:#3d352e;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./stukadoor-breda/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#efeae3;color:#3d352e;">Stukadoor</span>
+                <span class="city">Breda en omgeving</span>
+              </div>
+              <h3>Stukadoor Breda</h3>
+              <p>info@stukadoor-breda.nl</p>
+              <span class="open" style="color:#3d352e;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./buisman-stukadoors/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#efeae3;color:#3d352e;">Stukadoor</span>
+                <span class="city">Groningen en omgeving</span>
+              </div>
+              <h3>Stukadoorsbedrijf Buisman</h3>
+              <p>info@buismanstukadoors.nl</p>
+              <span class="open" style="color:#3d352e;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./stuc-ydee/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#efeae3;color:#3d352e;">Stukadoor</span>
+                <span class="city">Arnhem &amp; Heteren</span>
+              </div>
+              <h3>Stuc Ydee</h3>
+              <p>info@stucydee.nl</p>
+              <span class="open" style="color:#3d352e;">Open live demo →</span>
+            </a></div>
+            </section>
+            <section class="niche-group" data-niche="bouw">
+              <div class="group-header">
+                <h2>Bouw &amp; Renovatie</h2>
+                <span class="group-count">4 demo's</span>
+              </div>
+              <div class="grid">
+            <a class="card" href="./bouwbedrijf-veldrijk/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e6ecee;color:#22333b;">Bouw &amp; Renovatie</span>
+                <span class="city">Utrecht, Maartensdijk &amp; Amersfoort</span>
+              </div>
+              <h3>Bouwbedrijf Veldrijk</h3>
+              <p>info@bouwbedrijfveldrijk.nl</p>
+              <span class="open" style="color:#22333b;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./bouwbedrijf-bamab/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e6ecee;color:#22333b;">Bouw &amp; Renovatie</span>
+                <span class="city">Haarlem, Amersfoort &amp; Utrecht</span>
+              </div>
+              <h3>BAMAB Bouwbedrijf</h3>
+              <p>info@bouwbedrijfbamab.nl</p>
+              <span class="open" style="color:#22333b;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./poland-bouw/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e6ecee;color:#22333b;">Bouw &amp; Renovatie</span>
+                <span class="city">Alkmaar en omgeving</span>
+              </div>
+              <h3>Poland Bouw</h3>
+              <p>info@polandbouw.nl</p>
+              <span class="open" style="color:#22333b;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./loomans-bouwbedrijf/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#e6ecee;color:#22333b;">Bouw &amp; Renovatie</span>
+                <span class="city">Eindhoven en omgeving</span>
+              </div>
+              <h3>Loomans Bouwbedrijf</h3>
+              <p>info@loomans.nl</p>
+              <span class="open" style="color:#22333b;">Open live demo →</span>
+            </a></div>
+            </section>
+            <section class="niche-group" data-niche="elektricien">
+              <div class="group-header">
+                <h2>Elektricien</h2>
+                <span class="group-count">4 demo's</span>
+              </div>
+              <div class="grid">
+            <a class="card" href="./sb-elektrotechniek/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#fef3dd;color:#8a5406;">Elektricien</span>
+                <span class="city">Tilburg en omgeving</span>
+              </div>
+              <h3>SB Elektrotechniek Service</h3>
+              <p>info@sbelektro.nl</p>
+              <span class="open" style="color:#12263a;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./wolffers-elektrotechniek/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#fef3dd;color:#8a5406;">Elektricien</span>
+                <span class="city">Groningen en omgeving</span>
+              </div>
+              <h3>Wolffers Elektrotechniek</h3>
+              <p>info@wolfferselektrotechniek.nl</p>
+              <span class="open" style="color:#12263a;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./aj-elektrotechniek/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#fef3dd;color:#8a5406;">Elektricien</span>
+                <span class="city">Nijmegen en omgeving</span>
+              </div>
+              <h3>AJ Elektrotechniek</h3>
+              <p>info@aj-elektrotechniek.nl</p>
+              <span class="open" style="color:#12263a;">Open live demo →</span>
+            </a>
+
+            <a class="card" href="./van-der-linden-elektro/index.html">
+              <div class="card-top">
+                <span class="tag" style="background:#fef3dd;color:#8a5406;">Elektricien</span>
+                <span class="city">Alkmaar en omgeving</span>
+              </div>
+              <h3>Van der Linden Elektrotechniek</h3>
+              <p>info@vdle.nl</p>
+              <span class="open" style="color:#12263a;">Open live demo →</span>
+            </a></div>
+            </section>
   </div>
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const groups = document.querySelectorAll('.niche-group');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const niche = btn.dataset.niche;
+        groups.forEach((g) => {
+          g.classList.toggle('hidden', niche !== 'all' && g.dataset.niche !== niche);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
